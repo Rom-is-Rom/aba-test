@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABA Payment Demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Local PayWay Test</p>
+        <h1>Confirm payment and continue into ABA</h1>
+        <p class="lede">
+          This page creates a real PayWay sandbox purchase using your merchant credentials,
+          then tries to open ABA Mobile with a fallback checkout link if the app does not launch.
+        </p>
+      </div>
+
+      <form id="payment-form" class="payment-form">
+        <label>
+          <span>Item name</span>
+          <input id="itemName" name="itemName" type="text" value="ABA Demo Payment" />
+        </label>
+
+        <div class="row">
+          <label>
+            <span>Amount</span>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" value="0.01" />
+          </label>
+
+          <label>
+            <span>Currency</span>
+            <select id="currency" name="currency">
+              <option value="USD" selected>USD</option>
+              <option value="KHR">KHR</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            <span>First name</span>
+            <input id="firstName" name="firstName" type="text" value="Sandbox" />
+          </label>
+
+          <label>
+            <span>Last name</span>
+            <input id="lastName" name="lastName" type="text" value="Tester" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" value="sandbox@example.com" />
+          </label>
+
+          <label>
+            <span>Phone</span>
+            <input id="phone" name="phone" type="text" value="012345678" />
+          </label>
+        </div>
+
+        <button id="confirmButton" class="confirm-button" type="submit">
+          Confirm Payment with ABA
+        </button>
+      </form>
+    </section>
+
+    <section class="status-card">
+      <div class="status-header">
+        <div>
+          <p class="eyebrow">Transaction</p>
+          <h2>Live status</h2>
+        </div>
+        <span id="statusBadge" class="status-badge idle">Idle</span>
+      </div>
+
+      <dl class="detail-grid">
+        <div>
+          <dt>Transaction ID</dt>
+          <dd id="tranId">Not created yet</dd>
+        </div>
+        <div>
+          <dt>Payment status</dt>
+          <dd id="paymentStatus">Waiting</dd>
+        </div>
+        <div>
+          <dt>Amount</dt>
+          <dd id="amountSummary">-</dd>
+        </div>
+        <div>
+          <dt>Last check</dt>
+          <dd id="lastCheck">-</dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <a id="openAbaLink" class="action-link disabled" href="#" target="_self" rel="noreferrer">Open ABA app</a>
+        <a id="openCheckoutLink" class="action-link disabled" href="#" target="_blank" rel="noreferrer">Open fallback checkout</a>
+        <button id="refreshButton" class="ghost-button" type="button" disabled>Refresh status</button>
+      </div>
+
+      <p id="helperText" class="helper-text">
+        Tap the confirm button above to create a sandbox transaction.
+      </p>
+
+      <pre id="apiOutput" class="api-output"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
